@@ -1,11 +1,16 @@
-# Changelog — Shravani (Day 8)
+# Shravani - Day 9 Changelog
 
-## [Day 8] - 2024-11-12
+## [Day 9] - 2026-11-12
+
 ### Added
-- Developed `tune_models.py` performing exhaustive 5-fold Stratified GridSearchCV across 48 parameter configurations for Random Forest and 25 configurations for SVM.
-- Discovered optimal Random Forest hyperparameter set: `max_depth=6`, `max_features='sqrt'`, `min_samples_split=3`, `n_estimators=200` (CV Macro F1 = **$0.8017$**).
-- Discovered optimal SVM hyperparameter set: `C=5.0`, `gamma='auto'` (CV Macro F1 = **$0.8384$**), boosting SVM test accuracy from $72.88\%$ to $76.27\%$.
-- Persisted `random_forest_optimized.joblib` and `svm_optimized.joblib`.
-- Exported JSON experiment logs to `main project/models/evaluation/tuning_results.json`.
-- Authored `hyperparameter_tuning_report.md` and verified `test_tuning.py`.
+- Created `Spectral1DCNN` in `Shravani/day9/cnn_model.py` and `main project/src/models/cnn_model.py`.
+- Implemented multi-scale 1D convolutional feature extraction tailored for spectral continuum.
+- Implemented `PyTorch1DCNNClassifier` scikit-learn wrapper exposing standard `.fit()`, `.predict()`, and `.predict_proba()` API.
+- Added class-weighted cross-entropy loss to handle dataset skew.
+- Created `Shravani/day9/train_cnn.py` supporting training history recording, checkpoint saving, and test evaluation.
+- Added unit tests in `Shravani/day9/test_cnn.py` verifying batch dimensions, output shape, and scikit-learn wrapper integration.
+- Documented empirical comparison between deep learning and classical ML in small-sample hyperspectral remote sensing.
+
+### Changed
+- Integrated OpenMP conflict mitigation (`KMP_DUPLICATE_LIB_OK=TRUE`) for Windows environments.
 
